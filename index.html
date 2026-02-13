@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Sherly 🌙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --dark:#0f0f14;
+  --maroon:#4b0f1d;
+  --rose:#ff4f81;
+  --softpink:#ffb6c1;
+  --text:#f5f5f5;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--dark);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* Background Stars */
+body::before{
+  content:"";
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:radial-gradient(white 1px, transparent 1px);
+  background-size:40px 40px;
+  opacity:0.05;
+  z-index:-1;
+  animation:moveStars 60s linear infinite;
+}
+
+@keyframes moveStars{
+  from{background-position:0 0;}
+  to{background-position:1000px 1000px;}
+}
+
+section{
+  min-height:100vh;
+  padding:80px 25px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+h1,h2{
+  font-family:'Playfair Display',serif;
+  margin-bottom:25px;
+}
+
+button{
+  padding:12px 30px;
+  border-radius:30px;
+  border:none;
+  background:var(--rose);
+  color:white;
+  cursor:pointer;
+  transition:0.4s;
+  font-size:15px;
+  box-shadow:0 0 15px rgba(255,79,129,0.6);
+}
+
+button:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 25px rgba(255,79,129,0.9);
+}
+
+.fade{
+  opacity:0;
+  transform:translateY(30px);
+  transition:1.2s ease;
+}
+
+.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.card{
+  max-width:600px;
+  margin:20px;
+  padding:30px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(10px);
+  box-shadow:0 0 25px rgba(255,79,129,0.1);
+  transition:0.4s;
+}
+
+.card:hover{
+  box-shadow:0 0 35px rgba(255,79,129,0.3);
+  transform:translateY(-5px);
+}
+
+#surprise{
+  display:none;
+  background:linear-gradient(135deg,#1a0c14,#300c1f);
+}
+
+.glow-text{
+  color:var(--softpink);
+  text-shadow:0 0 10px rgba(255,79,129,0.8);
+}
+</style>
+</head>
+
+<body>
+
+<section>
+  <h1 class="fade">Untuk Sherly 🌙</h1>
+  <p class="fade">
+  Malam itu seharusnya biasa saja.  
+  Tapi ternyata… jadi awal dari sesuatu yang ga biasa.
+  </p>
+  <br>
+  <button onclick="goNext()">Masuk Pelan-Pelan ✨</button>
+</section>
+
+<section id="story">
+  <h2 class="fade">Helens</h2>
+  <div class="card fade">
+    <p>
+    Semua dimulai dari pertanyaan paling random:  
+    “Vape nixx filter itu enak ga sih?”
+    </p>
+  </div>
+  <div class="card fade">
+    <p>
+    Basa-basi kecil di <span class="glow-text">Helens</span>.  
+    ga ada yang tau kalo obrolan sesederhana itu  
+    bisa jadi awal cerita kita wkwk.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2 class="fade">Hal Kecil yg bikin seneng</h2>
+  <div class="card fade">
+    <p>Kamu pura-pura cuek, padahal perhatian banget.</p>
+  </div>
+  <div class="card fade">
+    <p>Cara kamu care pas aku gaenak badan.</p>
+  </div>
+  <div class="card fade">
+    <p>Dan cara kamu selalu bikin suasana jadi hangat… apalagi kalo pas charge energy.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="fade">Kalau Kamu Scroll Sampai Sini...</h2>
+  <p class="fade">Berarti kamu ga cuma baca. Kamu feel juga yaa?</p>
+  <br>
+  <button onclick="reveal()">Buka Rahasia Kita 💗</button>
+</section>
+
+<section id="surprise">
+  <h2 class="glow-text">Untuk Sherly</h2>
+  <div class="card">
+    <p>
+    Makasih udah ada, bahkan dari hal sekecil pertanyaan soal pod.  
+    Aku ga pernah nyangka, dari basa-basi itu  
+    aku menemukan seseorang yang bikin semuanya terasa lebih berarti.
+
+    Aku nggak janji semuanya selalu mudah.  
+    Tapi aku janji, aku akan tetap ada.  
+
+    Dan kalau suatu hari nanti kita ingat lagi malam di Helens itu,  
+    semoga kita sama-sama senyum dan bilang,  
+    “Untung waktu itu kita ngobrol.”
+
+    Happy Valentine, Kak Sherly 🌙💗
+    </p>
+  </div>
+</section>
+
+<script>
+function goNext(){
+  document.getElementById("story").scrollIntoView({behavior:"smooth"});
+}
+
+function reveal(){
+  const s=document.getElementById("surprise");
+  s.style.display="flex";
+  s.scrollIntoView({behavior:"smooth"});
+}
+
+const faders=document.querySelectorAll(".fade");
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+    }
+  });
+});
+faders.forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
